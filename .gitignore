@@ -41,3 +41,11 @@ example
 # generated native folders
 /ios
 /android
+
+# Ruvasgod Auto local secrets
+.env
+.env.*
+!.env.example
+
+# Local backup files
+*.bak
