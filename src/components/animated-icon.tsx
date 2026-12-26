@@ -133,14 +133,14 @@ const styles = StyleSheet.create({
   },
   background: {
     borderRadius: 40,
-    experimental_backgroundImage: `linear-gradient(180deg, #F7F4ED, #EEE9DF)`,
+    experimental_backgroundImage: `linear-gradient(180deg, #1C2C44, #0F1B2D)`,
     width: 128,
     height: 128,
     position: 'absolute',
   },
   splashOverlay: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: '#F7F4ED',
+    backgroundColor: '#0F1B2D',
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 1000,

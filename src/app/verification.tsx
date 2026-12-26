@@ -197,7 +197,7 @@ export default function VerificationScreen() {
   ) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color="#A87908" />
+        <ActivityIndicator size="large" color="#C9A227" />
         <Text style={styles.muted}>Loading your verification...</Text>
       </View>
     );
@@ -287,7 +287,7 @@ export default function VerificationScreen() {
       })}
 
       {loadingStatus ? (
-        <ActivityIndicator color="#A87908" />
+        <ActivityIndicator color="#C9A227" />
       ) : (
         <Pressable onPress={() => void loadVerification()} style={styles.refreshButton}>
           <Text style={styles.refreshText}>Refresh verification status</Text>
@@ -306,7 +306,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     padding: 22,
     paddingTop: 35,
-    backgroundColor: '#F8F5EE',
+    backgroundColor: '#FBF8F1',
   },
   center: {
     flex: 1,
@@ -314,55 +314,68 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 12,
     padding: 24,
+    backgroundColor: '#FBF8F1',
   },
   backButton: { marginBottom: 20, alignSelf: 'flex-start' },
-  backText: { color: '#805D0A', fontSize: 16, fontWeight: '600' },
-  heading: { fontSize: 28, fontWeight: '700', color: '#20252D', marginBottom: 10 },
+  backText: { color: '#8A672B', fontSize: 16, fontWeight: '700' },
+  heading: { fontSize: 27, fontWeight: '800', color: '#0F1B2D', marginBottom: 10, letterSpacing: -0.5 },
   description: { color: '#5E6672', fontSize: 15, lineHeight: 23, marginBottom: 20 },
   statusCard: {
     backgroundColor: '#FFFFFF',
     padding: 18,
-    borderRadius: 14,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: '#E6E0D4',
+    borderColor: '#E7E0D0',
     marginBottom: 16,
     gap: 9,
+    shadowColor: '#0F1B2D',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.07,
+    shadowRadius: 12,
+    elevation: 2,
   },
   documentCard: {
     backgroundColor: '#FFFFFF',
     padding: 18,
-    borderRadius: 14,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: '#E6E0D4',
+    borderColor: '#E7E0D0',
     marginBottom: 14,
     gap: 12,
+    shadowColor: '#0F1B2D',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.07,
+    shadowRadius: 12,
+    elevation: 2,
   },
-  sectionTitle: { fontSize: 17, fontWeight: '700', color: '#242A33' },
-  status: { fontSize: 16, fontWeight: '600', color: '#805D0A' },
+  sectionTitle: { fontSize: 17, fontWeight: '800', color: '#0F1B2D' },
+  status: { fontSize: 16, fontWeight: '700', color: '#8A672B' },
   muted: { fontSize: 14, lineHeight: 20, color: '#69717D' },
   notesTitle: { fontSize: 14, fontWeight: '700', color: '#242A33' },
   notes: { color: '#414955', lineHeight: 21 },
   button: {
-    minHeight: 48,
-    borderRadius: 10,
-    backgroundColor: '#A87908',
+    minHeight: 50,
+    borderRadius: 12,
+    backgroundColor: '#0F1B2D',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 12,
   },
   disabledButton: { backgroundColor: '#8D9299' },
-  buttonText: { color: '#FFFFFF', fontWeight: '700', textAlign: 'center' },
+  buttonText: { color: '#E4C98F', fontWeight: '800', textAlign: 'center' },
   successText: { color: '#237744', fontWeight: '600', fontSize: 13 },
   errorBox: {
     backgroundColor: '#FDECEC',
-    borderRadius: 10,
+    borderRadius: 14,
     padding: 14,
     marginBottom: 16,
     gap: 8,
+    borderLeftWidth: 3,
+    borderLeftColor: '#B42318',
   },
   errorText: { color: '#9B2525', lineHeight: 21 },
-  retry: { color: '#805D0A', fontWeight: '700' },
+  retry: { color: '#8A672B', fontWeight: '800' },
   refreshButton: { alignSelf: 'center', padding: 14, marginTop: 4 },
-  refreshText: { color: '#805D0A', fontWeight: '700' },
+  refreshText: { color: '#8A672B', fontWeight: '800' },
   footer: { marginTop: 12, marginBottom: 25, color: '#69717D', lineHeight: 21 },
 });

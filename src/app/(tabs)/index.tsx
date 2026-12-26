@@ -17,7 +17,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { VehicleCard } from '@/components/vehicle-card';
 import { GPSMapBackground } from '@/components/gps-map-background';
-import { Colors, MaxContentWidth } from '@/constants/theme';
+import { Colors, HeroImages, MaxContentWidth } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
 import { useVehicles } from '@/hooks/use-vehicles';
 import { vehicleMatchesSearch } from '@/lib/vehicles';
@@ -204,41 +204,51 @@ export default function HomeScreen() {
 
         {/* HERO AND SEARCH */}
         <View style={styles.hero}>
-          <Text style={styles.eyebrow}>
-            DRIVE WITH CONFIDENCE
-          </Text>
+          <Image
+            source={{ uri: HeroImages.hero }}
+            style={styles.heroImage}
+            contentFit="cover"
+            transition={300}
+            accessibilityLabel="Luxury sports car at night"
+          />
+          <View style={styles.heroScrim} pointerEvents="none" />
+          <View style={styles.heroBody}>
+            <Text style={styles.eyebrow}>
+              DRIVE WITH CONFIDENCE
+            </Text>
 
-          <Text style={styles.heroTitle}>
-            The right car.{'\n'}The right journey.
-          </Text>
+            <Text style={styles.heroTitle}>
+              The right car.{'\n'}The right journey.
+            </Text>
 
-          <Text style={styles.heroDescription}>
-            Discover quality vehicles to own or rent, all in one place.
-          </Text>
+            <Text style={styles.heroDescription}>
+              Discover quality vehicles to own or rent, all in one place.
+            </Text>
 
-          <View style={styles.searchBox}>
-            <Text style={styles.searchIcon}>⌕</Text>
+            <View style={styles.searchBox}>
+              <Text style={styles.searchIcon}>⌕</Text>
 
-            <TextInput
-              value={search}
-              onChangeText={setSearch}
-              placeholder="Search make, model or year"
-              placeholderTextColor={colors.textSecondary}
-              style={styles.searchInput}
-              returnKeyType="search"
-              accessibilityLabel="Search vehicles"
-            />
+              <TextInput
+                value={search}
+                onChangeText={setSearch}
+                placeholder="Search make, model or year"
+                placeholderTextColor={colors.textSecondary}
+                style={styles.searchInput}
+                returnKeyType="search"
+                accessibilityLabel="Search vehicles"
+              />
 
-            {search.length > 0 && (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Clear vehicle search"
-                onPress={() => setSearch('')}
-                hitSlop={10}
-              >
-                <Text style={styles.clearSearch}>Clear</Text>
-              </Pressable>
-            )}
+              {search.length > 0 && (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Clear vehicle search"
+                  onPress={() => setSearch('')}
+                  hitSlop={10}
+                >
+                  <Text style={styles.clearSearch}>Clear</Text>
+                </Pressable>
+              )}
+            </View>
           </View>
         </View>
 
@@ -542,10 +552,25 @@ const styles = StyleSheet.create({
   },
 
   hero: {
-    backgroundColor: colors.ink,
+    backgroundColor: colors.navy,
     borderRadius: 24,
-    padding: 24,
+    overflow: 'hidden',
     marginBottom: 28,
+  },
+
+  heroImage: {
+    ...StyleSheet.absoluteFillObject,
+    width: '100%',
+    height: '100%',
+  },
+
+  heroScrim: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(10, 19, 34, 0.62)',
+  },
+
+  heroBody: {
+    padding: 24,
   },
 
   eyebrow: {
@@ -558,10 +583,13 @@ const styles = StyleSheet.create({
 
   heroTitle: {
     color: colors.white,
-    fontSize: 38,
-    lineHeight: 44,
+    fontSize: 34,
+    lineHeight: 41,
     fontWeight: '800',
-    letterSpacing: -1.1,
+    letterSpacing: -1,
+    textShadowColor: 'rgba(10, 19, 34, 0.6)',
+    textShadowOffset: { width: 0, height: 2 },
+    textShadowRadius: 8,
   },
 
   heroDescription: {
@@ -577,8 +605,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.white,
-    borderRadius: 12,
+    borderRadius: 14,
     paddingHorizontal: 14,
+    shadowColor: colors.navy,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.25,
+    shadowRadius: 16,
+    elevation: 8,
   },
 
   searchIcon: {

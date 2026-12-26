@@ -39,10 +39,11 @@ export function VehicleCard({
           params: { id: vehicle.id, mode: mode ?? 'all' },
         })
       }
-      style={[
+      style={({ pressed }) => [
         styles.card,
         variant === 'featured' && styles.featuredCard,
         width !== undefined && { width },
+        pressed && styles.pressed,
       ]}>
       <View style={styles.imageFrame}>
         {imageUrl ? (
@@ -50,7 +51,7 @@ export function VehicleCard({
             source={{ uri: imageUrl }}
             style={styles.image}
             contentFit="cover"
-            transition={150}
+            transition={200}
             accessibilityLabel={`${vehicleTitle(vehicle)} vehicle`}
           />
         ) : (
@@ -58,6 +59,19 @@ export function VehicleCard({
             <Text style={styles.noImageText}>Image not available</Text>
           </View>
         )}
+        <View style={styles.imageGlow} pointerEvents="none" />
+        <View style={styles.badgeRow}>
+          {vehicle.availableForSale && (
+            <View style={[styles.badge, styles.badgeNavy]}>
+              <Text style={styles.badgeNavyText}>FOR SALE</Text>
+            </View>
+          )}
+          {vehicle.availableForRent && (
+            <View style={[styles.badge, styles.badgeGold]}>
+              <Text style={styles.badgeGoldText}>FOR RENT</Text>
+            </View>
+          )}
+        </View>
       </View>
       <View style={styles.details}>
         <Text style={styles.title} numberOfLines={1}>
@@ -121,29 +135,60 @@ const styles = StyleSheet.create({
     minWidth: 0,
     overflow: 'hidden',
     backgroundColor: colors.white,
-    borderRadius: 17,
+    borderRadius: 18,
     borderWidth: 1,
     borderColor: colors.border,
+    shadowColor: colors.navy,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.08,
+    shadowRadius: 14,
+    elevation: 3,
   },
   featuredCard: {
     width: 320,
   },
+  pressed: {
+    opacity: 0.92,
+    transform: [{ scale: 0.985 }],
+  },
   imageFrame: {
-    height: 188,
+    height: 190,
     backgroundColor: colors.surface,
+    overflow: 'hidden',
   },
   image: {
     width: '100%',
     height: '100%',
   },
-  noImage: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+  badgeRow: {
+    position: 'absolute',
+    top: 10,
+    left: 10,
+    flexDirection: 'row',
+    gap: 6,
   },
-  noImageText: {
-    color: colors.textSecondary,
-    fontSize: 12,
+  badge: {
+    paddingVertical: 3,
+    paddingHorizontal: 8,
+    borderRadius: 7,
+  },
+  badgeNavy: {
+    backgroundColor: 'rgba(15, 27, 45, 0.88)',
+  },
+  badgeNavyText: {
+    color: colors.white,
+    fontSize: 9,
+    fontWeight: '800',
+    letterSpacing: 0.8,
+  },
+  badgeGold: {
+    backgroundColor: 'rgba(201, 162, 39, 0.92)',
+  },
+  badgeGoldText: {
+    color: colors.navy,
+    fontSize: 9,
+    fontWeight: '800',
+    letterSpacing: 0.8,
   },
   details: {
     padding: 15,
@@ -169,6 +214,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     marginTop: 12,
+    paddingTop: 10,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.border,
   },
   priceLabel: {
     color: colors.textSecondary,

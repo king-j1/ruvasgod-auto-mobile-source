@@ -9,33 +9,59 @@ import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#29251F',
-    background: '#F7F4ED',
-    backgroundElement: '#EEE9DF',
+    text: '#1B2432',
+    background: '#FBF8F1',
+    backgroundElement: '#EFE9DC',
     backgroundSelected: '#E9DDBF',
-    textSecondary: '#716B61',
+    textSecondary: '#6B7280',
     white: '#FFFFFF',
-    ink: '#29251F',
-    gold: '#B88D43',
+    ink: '#0F1B2D',
+    gold: '#C9A227',
     goldLight: '#E4C98F',
     goldDark: '#8A672B',
-    surface: '#F2EEE6',
-    border: '#E7E1D5',
+    surface: '#F3EFE4',
+    border: '#E7E0D0',
+    navy: '#0F1B2D',
+    navyLight: '#1C2C44',
+    ivory: '#FBF8F1',
+    charcoal: '#2E3440',
   },
   dark: {
-    text: '#29251F',
-    background: '#F7F4ED',
-    backgroundElement: '#EEE9DF',
+    text: '#1B2432',
+    background: '#FBF8F1',
+    backgroundElement: '#EFE9DC',
     backgroundSelected: '#E9DDBF',
-    textSecondary: '#716B61',
+    textSecondary: '#6B7280',
     white: '#FFFFFF',
-    ink: '#29251F',
-    gold: '#B88D43',
+    ink: '#0F1B2D',
+    gold: '#C9A227',
     goldLight: '#E4C98F',
     goldDark: '#8A672B',
-    surface: '#F2EEE6',
-    border: '#E7E1D5',
+    surface: '#F3EFE4',
+    border: '#E7E0D0',
+    navy: '#0F1B2D',
+    navyLight: '#1C2C44',
+    ivory: '#FBF8F1',
+    charcoal: '#2E3440',
   },
+} as const;
+
+/** Premium brand palette — navy/gold/ivory — for dark surfaces and accents. */
+export const BrandColors = {
+  navy: '#0F1B2D',
+  navyLight: '#1C2C44',
+  navyDeep: '#0A1322',
+  gold: '#C9A227',
+  goldLight: '#E4C98F',
+  goldDark: '#8A672B',
+  ivory: '#FBF8F1',
+  charcoal: '#2E3440',
+} as const;
+
+/** Automotive photography used for hero, welcome and login backgrounds. */
+export const HeroImages = {
+  hero: 'https://images.pexels.com/photos/94272/sports-car-pkw-auto-vehicle-94272.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  welcome: 'https://images.pexels.com/photos/16176576/pexels-photo-16176576.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
