@@ -10,7 +10,7 @@ export default function AppTabs() {
     <NativeTabs
       backgroundColor={colors.navy}
       indicatorColor={colors.gold}
-      labelStyle={{ selected: { color: colors.goldLight }, unselected: { color: '#8B93A1' } }}
+      labelStyle={{ selected: { color: colors.goldLight } }}
     >
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>

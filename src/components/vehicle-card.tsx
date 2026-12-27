@@ -59,7 +59,6 @@ export function VehicleCard({
             <Text style={styles.noImageText}>Image not available</Text>
           </View>
         )}
-        <View style={styles.imageGlow} pointerEvents="none" />
         <View style={styles.badgeRow}>
           {vehicle.availableForSale && (
             <View style={[styles.badge, styles.badgeNavy]}>
@@ -159,6 +158,15 @@ const styles = StyleSheet.create({
   image: {
     width: '100%',
     height: '100%',
+  },
+  noImage: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  noImageText: {
+    color: colors.textSecondary,
+    fontSize: 12,
   },
   badgeRow: {
     position: 'absolute',
